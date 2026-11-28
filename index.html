@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIR KDD | December 2026</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #14251e;
+  color: #f8eedc;
+}
+
+header {
+  text-align: center;
+  padding: 55px 18px 35px;
+  background: linear-gradient(160deg,#263e31,#101c17);
+}
+
+.tag {
+  color: #d9b879;
+  letter-spacing: 4px;
+  font: 11px Arial, sans-serif;
+}
+
+h1 {
+  font-size: 36px;
+  margin: 22px 0 10px;
+}
+
+.subtitle {
+  color: #e2d3bb;
+  font-style: italic;
+}
+
+.flight {
+  margin-top: 28px;
+  color: #e6c58c;
+  letter-spacing: 3px;
+  font: 13px Arial, sans-serif;
+}
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 30px 16px 55px;
+}
+
+.intro {
+  text-align: center;
+  line-height: 1.8;
+  color: #e8dfce;
+  margin-bottom: 32px;
+}
+
+h2 {
+  text-align: center;
+  color: #e6c58c;
+  font-size: 23px;
+  margin-bottom: 25px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
+
+.day {
+  background: #f1e8d8;
+  color: #29372d;
+  padding: 12px;
+  border-radius: 4px;
+  transform: rotate(-1deg);
+  box-shadow: 0 7px 20px #0005;
+}
+
+.day:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: #d8ddcf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #52664e;
+  text-align: center;
+  font: 12px Arial, sans-serif;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.day-number {
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+  margin-top: 12px;
+  color: #796345;
+}
+
+.day h3 {
+  margin: 8px 0;
+  font-size: 17px;
+}
+
+.message {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #51483b;
+  margin: 10px 0 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  color: #d9c6a6;
+  border-top: 1px solid #52604e;
+  line-height: 1.8;
+}
+
+@media(min-width:650px) {
+  .grid { grid-template-columns: repeat(4,1fr); }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="tag">A SPECIAL DECEMBER EDITION</div>
+  <h1>A December Journey</h1>
+  <div class="subtitle">24 little moments, one special birthday.</div>
+  <div class="flight">✈ AIR KDD · NS-2515 ✈</div>
+  <div class="flight">DESTINATION · DECEMBER 25, 2026</div>
+</header>
+
+<main>
+  <div class="intro">
+    A little something for every day of December.<br>
+    A photograph, a thought and a small wish for you. ❤️
+  </div>
+
+  <h2>✦ December Memories ✦</h2>
+  <div class="grid" id="gallery"></div>
+</main>
+
+<footer>
+  AIR KDD ✈<br>
+  Made with care, one day at a time. 💎
+</footer>
+
+<script>
+const firstMessage =
+"KDD, it's finally December! ❤️ I really hope this month brings you so many happy moments. May God keep you healthy, protect you wherever you go and guide you in everything you do. I hope your dreams get a little closer, your hard work brings you good results and you always have reasons to smile. Don't stress too much, enjoy the little things, eat properly and take care of yourself. Wishing you a beautiful December and a lovely birthday month. May this whole month be good to you! ❤️";
+
+const gallery = document.getElementById("gallery");
+
+for (let i = 1; i <= 24; i++) {
+  const day = String(i).padStart(2,"0");
+
+  const message = i === 1
+    ? firstMessage
+    : "A little December moment is waiting here. ❤️";
+
+  const card = document.createElement("article");
+  card.className = "day";
+
+  card.innerHTML = `
+    <div class="photo">
+      <img src="images/day-${day}.jpg"
+        alt="December ${i}"
+        onerror="this.style.display='none';
+        this.parentElement.innerHTML='Your photo for December ${i} will appear here ❤️';">
+    </div>
+    <div class="day-number">DECEMBER ${day}</div>
+    <h3>${i === 1 ? "A Beautiful Beginning" : "A Little Moment"}</h3>
+    <p class="message">${message}</p>
+  `;
+
+  gallery.appendChild(card);
+}
+</script>
+
+</body>
+</html>
