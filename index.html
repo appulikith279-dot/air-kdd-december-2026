@@ -4,71 +4,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AIR KDD | December 2026</title>
+<title>AIR KDD | A December Journey</title>
 
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: Georgia, serif;
   background: #14251e;
   color: #f8eedc;
+  font-family: Georgia, serif;
 }
 
 header {
   text-align: center;
-  padding: 55px 18px 35px;
-  background: linear-gradient(160deg,#263e31,#101c17);
+  padding: 48px 18px 38px;
+  background: linear-gradient(155deg,#294334,#101c17);
 }
 
 .tag {
   color: #d9b879;
-  letter-spacing: 4px;
-  font: 11px Arial, sans-serif;
+  letter-spacing: 3px;
+  font: 11px Arial,sans-serif;
 }
 
 h1 {
-  font-size: 36px;
-  margin: 22px 0 10px;
+  font-size: 35px;
+  margin: 22px 0 12px;
 }
 
 .subtitle {
-  color: #e2d3bb;
+  color: #e4d5bd;
   font-style: italic;
+  line-height: 1.6;
 }
 
 .flight {
-  margin-top: 28px;
+  margin-top: 25px;
   color: #e6c58c;
   letter-spacing: 3px;
-  font: 13px Arial, sans-serif;
+  font: 12px Arial,sans-serif;
 }
 
 main {
-  max-width: 950px;
+  max-width: 850px;
   margin: auto;
-  padding: 30px 16px 55px;
+  padding: 30px 17px 55px;
 }
 
 .intro {
   text-align: center;
   line-height: 1.8;
   color: #e8dfce;
-  margin-bottom: 32px;
+  margin-bottom: 30px;
+}
+
+.status {
+  text-align: center;
+  color: #e7c990;
+  line-height: 1.8;
+  padding: 22px 12px;
+  border: 1px solid #6c7558;
+  margin: 20px 0;
 }
 
 h2 {
   text-align: center;
   color: #e6c58c;
-  font-size: 23px;
-  margin-bottom: 25px;
+  margin: 32px 0 24px;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 .day {
@@ -76,8 +85,8 @@ h2 {
   color: #29372d;
   padding: 12px;
   border-radius: 4px;
-  transform: rotate(-1deg);
   box-shadow: 0 7px 20px #0005;
+  transform: rotate(-1deg);
 }
 
 .day:nth-child(even) {
@@ -88,13 +97,13 @@ h2 {
   width: 100%;
   aspect-ratio: 3/4;
   background: #d8ddcf;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
   color: #52664e;
   text-align: center;
-  font: 12px Arial, sans-serif;
+  font: 13px Arial,sans-serif;
 }
 
 .photo img {
@@ -104,34 +113,52 @@ h2 {
 }
 
 .day-number {
-  font: 12px Arial, sans-serif;
+  font: 11px Arial,sans-serif;
   letter-spacing: 2px;
-  margin-top: 12px;
+  margin-top: 13px;
   color: #796345;
 }
 
 .day h3 {
-  margin: 8px 0;
-  font-size: 17px;
+  margin: 9px 0;
+  font-size: 18px;
 }
 
 .message {
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.75;
   color: #51483b;
-  margin: 10px 0 8px;
+  white-space: pre-line;
+}
+
+.birthday {
+  text-align: center;
+  padding: 30px 15px;
+  border: 1px solid #b99b65;
+  margin: 30px 0;
+  line-height: 1.9;
+}
+
+.birthday h2 {
+  font-size: 29px;
 }
 
 footer {
   text-align: center;
-  padding: 35px 15px;
-  color: #d9c6a6;
+  padding: 30px 15px;
   border-top: 1px solid #52604e;
-  line-height: 1.8;
+  color: #d9c6a6;
+  line-height: 1.9;
+}
+
+@media(max-width:380px) {
+  .grid { gap: 12px; }
+  .day { padding: 9px; }
+  .message { font-size: 13px; }
 }
 
 @media(min-width:650px) {
-  .grid { grid-template-columns: repeat(4,1fr); }
+  .grid { grid-template-columns: repeat(3,1fr); }
 }
 </style>
 </head>
@@ -141,56 +168,198 @@ footer {
 <header>
   <div class="tag">A SPECIAL DECEMBER EDITION</div>
   <h1>A December Journey</h1>
-  <div class="subtitle">24 little moments, one special birthday.</div>
+  <div class="subtitle">
+    A little moment, just for you. ❤️
+  </div>
   <div class="flight">✈ AIR KDD · NS-2515 ✈</div>
-  <div class="flight">DESTINATION · DECEMBER 25, 2026</div>
 </header>
 
 <main>
+
   <div class="intro">
-    A little something for every day of December.<br>
-    A photograph, a thought and a small wish for you. ❤️
+    Some little things are better discovered one day at a time. ❤️
   </div>
 
-  <h2>✦ December Memories ✦</h2>
-  <div class="grid" id="gallery"></div>
+  <div id="status" class="status"></div>
+
+  <section id="todaySection" hidden>
+    <h2>✦ Today's Little Surprise ✦</h2>
+    <div id="todayCard"></div>
+  </section>
+
+  <section id="memoriesSection" hidden>
+    <h2>✦ Earlier Little Moments ✦</h2>
+    <div class="grid" id="memories"></div>
+  </section>
+
+  <section id="birthdaySection" hidden>
+    <div class="birthday">
+      <div class="tag">A SPECIAL DAY HAS ARRIVED</div>
+      <h2>Happy Birthday, KDD! ❤️</h2>
+      May God bless you with good health,
+      happiness, beautiful opportunities
+      and everything your heart is hoping for.
+
+      <br><br>
+      Here are all your December memories.
+      <br>
+      <span style="color:#e6c58c">✈ AIR KDD · NS-2515 💎</span>
+    </div>
+
+    <h2>✦ Your December Collection ✦</h2>
+    <div class="grid" id="allMemories"></div>
+  </section>
+
 </main>
 
 <footer>
   AIR KDD ✈<br>
-  Made with care, one day at a time. 💎
+  Made with care, one little moment at a time. 💎
 </footer>
 
 <script>
-const firstMessage =
-"KDD, it's finally December! ❤️ I really hope this month brings you so many happy moments. May God keep you healthy, protect you wherever you go and guide you in everything you do. I hope your dreams get a little closer, your hard work brings you good results and you always have reasons to smile. Don't stress too much, enjoy the little things, eat properly and take care of yourself. Wishing you a beautiful December and a lovely birthday month. May this whole month be good to you! ❤️";
+const messages = [
+  {
+    title: "A Beautiful Beginning",
+    message: "KDD, it's December already! ❤️ I hope this month is really kind to you. May God keep you safe, give you good health and guide you in everything you're working towards. I hope you get good news, little reasons to smile and moments that make you happy. Don't forget to look after yourself in between everything. Enjoy this month, and have the loveliest birthday month. ❤️"
+  },
+  ...Array.from({length:23}, (_,i) => ({
+    title: "A Little Moment",
+    message: "A little wish for you. ❤️"
+  }))
+];
 
-const gallery = document.getElementById("gallery");
+function imageName(day) {
+  if(day === 24) return "images/eyes-collage.jpg";
+  return "images/day-" + String(day).padStart(2,"0") + ".jpg";
+}
 
-for (let i = 1; i <= 24; i++) {
-  const day = String(i).padStart(2,"0");
+function getIndiaTime() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
 
-  const message = i === 1
-    ? firstMessage
-    : "A little December moment is waiting here. ❤️";
+  const result = {};
+  parts.forEach(p => result[p.type] = Number(p.value));
+  return result;
+}
 
+function getUnlockedDay(t) {
+  if(t.year < 2026) return 0;
+  if(t.year > 2026) return 24;
+
+  if(t.month < 12) return 0;
+  if(t.month > 12) return 24;
+
+  if(t.day < 1) return 0;
+  if(t.day > 25) return 24;
+
+  if(t.day === 25) return 24;
+
+  return t.day - (t.hour === 0 && t.minute < 25 ? 1 : 0);
+}
+
+function makeCard(day) {
+  const data = messages[day-1];
   const card = document.createElement("article");
   card.className = "day";
 
-  card.innerHTML = `
-    <div class="photo">
-      <img src="images/day-${day}.jpg"
-        alt="December ${i}"
-        onerror="this.style.display='none';
-        this.parentElement.innerHTML='Your photo for December ${i} will appear here ❤️';">
-    </div>
-    <div class="day-number">DECEMBER ${day}</div>
-    <h3>${i === 1 ? "A Beautiful Beginning" : "A Little Moment"}</h3>
-    <p class="message">${message}</p>
-  `;
+  const photo = document.createElement("div");
+  photo.className = "photo";
 
-  gallery.appendChild(card);
+  const img = document.createElement("img");
+  img.src = imageName(day);
+  img.alt = "December " + day;
+
+  img.onerror = () => {
+    img.style.display = "none";
+    photo.textContent = "Your photograph will appear here ❤️";
+  };
+
+  photo.appendChild(img);
+
+  const number = document.createElement("div");
+  number.className = "day-number";
+  number.textContent = "DECEMBER " + String(day).padStart(2,"0");
+
+  const title = document.createElement("h3");
+  title.textContent = data.title;
+
+  const message = document.createElement("p");
+  message.className = "message";
+  message.textContent = data.message;
+
+  card.append(photo,number,title,message);
+  return card;
 }
+
+function render() {
+  const t = getIndiaTime();
+  const unlocked = getUnlockedDay(t);
+
+  const status = document.getElementById("status");
+  const todaySection = document.getElementById("todaySection");
+  const memoriesSection = document.getElementById("memoriesSection");
+  const birthdaySection = document.getElementById("birthdaySection");
+
+  document.getElementById("todayCard").innerHTML = "";
+  document.getElementById("memories").innerHTML = "";
+  document.getElementById("allMemories").innerHTML = "";
+
+  todaySection.hidden = true;
+  memoriesSection.hidden = true;
+  birthdaySection.hidden = true;
+
+  if(unlocked === 0) {
+    status.textContent =
+      "Your first little surprise is getting ready. ❤️";
+    return;
+  }
+
+  if(t.month === 12 && t.day === 25 && t.hour === 0 && t.minute < 25) {
+    status.textContent =
+      "A special birthday surprise is getting ready. ❤️";
+  } else if(unlocked < 24) {
+    status.textContent =
+      "A little moment, just for today. ❤️";
+  } else {
+    status.textContent =
+      "All your December moments are here. ❤️";
+  }
+
+  if(unlocked < 24) {
+    todaySection.hidden = false;
+    document.getElementById("todayCard")
+      .appendChild(makeCard(unlocked));
+
+    if(unlocked > 1) {
+      memoriesSection.hidden = false;
+      const memories = document.getElementById("memories");
+
+      for(let d=1; d<unlocked; d++) {
+        memories.appendChild(makeCard(d));
+      }
+    }
+  }
+
+  if(unlocked === 24) {
+    birthdaySection.hidden = false;
+    const all = document.getElementById("allMemories");
+
+    for(let d=1; d<=24; d++) {
+      all.appendChild(makeCard(d));
+    }
+  }
+}
+
+render();
+setInterval(render, 30000);
 </script>
 
 </body>
