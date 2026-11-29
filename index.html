@@ -233,7 +233,21 @@ function imageName(day) {
   if(day === 24) return "images/eyes-collage.jpg";
   return "images/day-" + String(day).padStart(2,"0") + ".jpg";
 }
+async function loadPrivatePhoto(day, img) {
+  const path = imageName(day);
 
+  const { data, error } = await airSupabase
+    .storage
+    .from("air-kdd-private")
+    .createSignedUrl(path, 600);
+
+  if (error) {
+    console.error("Photo loading error:", error);
+    return;
+  }
+
+  img.src = data.signedUrl;
+  }
 function getIndiaTime() {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata",
@@ -274,7 +288,7 @@ function makeCard(day) {
   photo.className = "photo";
 
   const img = document.createElement("img");
-  img.src = imageName(day);
+  loadPrivatePhoto(day, img);
   img.alt = "December " + day;
 
   img.onerror = () => {
