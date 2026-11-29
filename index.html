@@ -45,7 +45,20 @@ h1 {
   letter-spacing: 3px;
   font: 12px Arial,sans-serif;
 }
+header {
+  position: relative;
+  overflow: hidden;
+}
 
+header::after {
+  content: "✦  ─────────  ✦  ─────────  ✦";
+  display: block;
+  color: #c9a66b;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-top: 30px;
+  opacity: 0.85;
+  }
 main {
   max-width: 850px;
   margin: auto;
