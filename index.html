@@ -362,5 +362,121 @@ render();
 setInterval(render, 30000);
 </script>
 
+<!-- AIR KDD PRIVATE LOGIN -->
+<style>
+  #air-kdd-login {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: #14251e;
+    color: #f8eedc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: Georgia, serif;
+  }
+  #air-kdd-login .login-card {
+    width: 100%;
+    max-width: 380px;
+    padding: 30px 24px;
+    border: 1px solid #c9a96e;
+    border-radius: 18px;
+    text-align: center;
+    background: #1b3027;
+  }
+  #air-kdd-login h2 {
+    color: #e3c98e;
+    margin-bottom: 8px;
+  }
+  #air-kdd-login input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border-radius: 8px;
+    border: 1px solid #c9a96e;
+    font-size: 16px;
+  }
+  #air-kdd-login button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #c9a96e;
+    color: #14251e;
+    font-weight: bold;
+    font-size: 16px;
+  }
+  #air-kdd-login #login-error {
+    color: #ffb4a9;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+</style>
+
+<div id="air-kdd-login">
+  <div class="login-card">
+    <h2>AIR KDD ✈</h2>
+    <p>A private December journey</p>
+    <form id="air-kdd-login-form">
+      <input id="air-kdd-email" type="email"
+        placeholder="Your email address" required>
+      <input id="air-kdd-password" type="password"
+        placeholder="Your password" required>
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="login-error"></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const airSupabase = window.supabase.createClient(
+    "https://lddwlvvusjbhnffbgwme.supabase.co",
+    "sb_publishable_NBSuomojRgQ_HCj53Luneg_6AHUYTxq"
+  );
+
+  const loginGate = document.getElementById("air-kdd-login");
+  const loginForm = document.getElementById("air-kdd-login-form");
+  const loginError = document.getElementById("login-error");
+
+  async function checkAirKddSession() {
+    const { data, error } = await airSupabase.auth.getSession();
+
+    if (error) {
+      loginError.textContent = "Please refresh and try again.";
+      return;
+    }
+
+    if (data.session) {
+      loginGate.style.display = "none";
+    }
+  }
+
+  loginForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    loginError.textContent = "Signing in...";
+
+    const email = document.getElementById("air-kdd-email").value;
+    const password = document.getElementById("air-kdd-password").value;
+
+    const { error } = await airSupabase.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) {
+      loginError.textContent = error.message;
+      return;
+    }
+
+    loginGate.style.display = "none";
+  });
+
+  checkAirKddSession();
+</script>
+
 </body>
 </html>
