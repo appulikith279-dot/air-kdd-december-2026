@@ -433,9 +433,6 @@ function render() {
     }
   }
 }
-
-render();
-setInterval(render, 30000);
 </script>
 
 <!-- AIR KDD PRIVATE LOGIN -->
@@ -552,6 +549,8 @@ setInterval(render, 30000);
   });
 
   checkAirKddSession();
+  render();
+setInterval(render, 30000);
 </script>
 
 </body>
