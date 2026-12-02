@@ -283,12 +283,14 @@ const messages = [
   title: "A Glimpse That Stays",
   message: "Oii KDD, there's something about your eyes that makes this picture so special. ❤️ I don't know how to explain it, but some little things about a person just stay with us, and yours are one of them. I hope you always have that same sparkle in your eyes and that beautiful smile on your face. May God take care of you, protect you wherever you go, and give you all the happiness you've been wishing for. Whatever this month brings, I hope it brings you more reasons to smile, more dreams coming true and many moments where you feel truly happy. Always take care of that beautiful smile, okay? ❤️"
 },
-...Array.from({length:22}, (_,i) => ({
+{
+  title: "A Little Prayer for You",
+  message: "Oii KDD, I don't know what all you're wishing for these days, but I really hope life brings those things your way. I hope your work goes well, your dreams slowly fall into place, and you get good news when you least expect it. I hope you stay healthy, sleep peacefully, eat on time, laugh a little more and never have to hide your worries behind a smile. May God be with you wherever you go, keep you safe and make even your ordinary days feel special. I may not say it every day, but I genuinely wish to see you happy, doing well and getting all the good things you deserve. Take care of yourself, KDD. Always. ❤️"
+},
+...Array.from({length:21}, (_,i) => ({
   title: "A Little Moment",
   message: "A little wish for you. ❤️"
 }))
-];
-
 function imageName(day) {
   if(day === 24) return "images/eyes-collage.jpg";
   return "images/day-" + String(day).padStart(2,"0") + ".jpg";
