@@ -285,12 +285,13 @@ const messages = [
   }, 
     {
   title: `A Little Prayer for You`,
-  message: `Oii KDD I don't know what all you're wishing for these days, but I really hope life brings those things your way. I hope your work goes well, your dreams slowly fall into place, and you get good news when you least expect it. I hope you stay healthy, sleep peacefully, eat on time, laugh a little more and never have to hide your worries behind a smile. May God be with you wherever you go, kkeepyou safe and make even your ordinary days feel special. I may not say it every day, but I genuinely wish to see you happy, doing well and getting all the good things you deserve. Take care of yourself KDD Always❤️`, 
+  message: `Oii KDD I don't know what all you're wishing for these days, but I really hope life brings those things your way. I hope your work goes well, your dreams slowly fall into place, and you get good news when you least expect it. I hope you stay healthy, sleep peacefully, eat on time, laugh a little more and never have to hide your worries behind a smile. May God be with you wherever you go, keep you safe and make even your ordinary days feel special. I may not say it every day, but I genuinely wish to see you happy, doing well and getting all the good things you deserve. Take care of yourself KDD Always❤️`, 
 },
 ...Array.from({length:21}, (_,i) => ({
   title: "A Little Moment",
   message: "A little wish for you. ❤️"
 }))
+  ];
 function imageName(day) {
   if(day === 24) return "images/eyes-collage.jpg";
   return "images/day-" + String(day).padStart(2,"0") + ".jpg";
@@ -515,42 +516,49 @@ function render() {
   const loginForm = document.getElementById("air-kdd-login-form");
   const loginError = document.getElementById("login-error");
 
-  async function checkAirKddSession() {
-    const { data, error } = await airSupabase.auth.getSession();
+  async function startAirKddJourney() {
+  loginGate.style.display = "none";
+  render();
 
-    if (error) {
-      loginError.textContent = "Please refresh and try again.";
-      return;
-    }
+  if (!window.airKddRefreshTimer) {
+    window.airKddRefreshTimer = setInterval(render, 30000);
+  }
+}
 
-    if (data.session) {
-      loginGate.style.display = "none";
-    }
+async function checkAirKddSession() {
+  const { data, error } = await airSupabase.auth.getSession();
+
+  if (error) {
+    loginError.textContent = "Please refresh and try again.";
+    return;
   }
 
-  loginForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-    loginError.textContent = "Signing in...";
+  if (data.session) {
+    startAirKddJourney();
+  }
+}
 
-    const email = document.getElementById("air-kdd-email").value;
-    const password = document.getElementById("air-kdd-password").value;
+loginForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  loginError.textContent = "Signing in...";
 
-    const { error } = await airSupabase.auth.signInWithPassword({
-      email: email,
-      password: password
-    });
+  const email = document.getElementById("air-kdd-email").value;
+  const password = document.getElementById("air-kdd-password").value;
 
-    if (error) {
-      loginError.textContent = error.message;
-      return;
-    }
-
-    loginGate.style.display = "none";
+  const { error } = await airSupabase.auth.signInWithPassword({
+    email: email,
+    password: password
   });
 
-  checkAirKddSession();
-  render();
-setInterval(render, 30000);
+  if (error) {
+    loginError.textContent = error.message;
+    return;
+  }
+
+  startAirKddJourney();
+});
+
+checkAirKddSession();
 </script>
 
 </body>
