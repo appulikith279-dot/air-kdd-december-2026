@@ -257,6 +257,11 @@ I wish all the happiness in the universe finds you. May this day be filled with 
 
 May that forever smile always stay on your face and keep glowing. May every dream in your heart come true, including the quiet wishes you never say aloud. ❤️
 </p>
+      <img
+  id="birthdayPhoto"
+  alt="A special birthday memory"
+  style="display:block; width:85%; max-width:400px; height:auto; margin:30px auto; border:8px solid #f5efdf; outline:1px solid #c9a66b; box-shadow:0 8px 24px rgba(0,0,0,0.25);"
+/>
 
       <br><br>
       Here are all your December memories.
@@ -414,6 +419,7 @@ async function loadPrivatePhoto(day, img) {
 
   img.src = data.signedUrl;
   }
+  loadPrivatePhoto(25, document.getElementById("birthdayPhoto"));
 function getIndiaTime() {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata",
