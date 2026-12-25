@@ -419,9 +419,13 @@ async function loadPrivatePhoto(day, img) {
 
   img.src = data.signedUrl;
   }
-  airSupabase.auth.getSession().then(({ data: { session } }) => {
+  airSupabase.auth.onAuthStateChange((event, session) => {
   if (session) {
-    loadPrivatePhoto(25, document.getElementById("birthdayPhoto"));
+    const birthdayPhoto = document.getElementById("birthdayPhoto");
+
+    if (birthdayPhoto) {
+      loadPrivatePhoto(25, birthdayPhoto);
+    }
   }
 });
 function getIndiaTime() {
