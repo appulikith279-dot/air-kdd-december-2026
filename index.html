@@ -419,7 +419,11 @@ async function loadPrivatePhoto(day, img) {
 
   img.src = data.signedUrl;
   }
-  loadPrivatePhoto(25, document.getElementById("birthdayPhoto"));
+  airSupabase.auth.onAuthStateChange((event, session) => {
+  if (session) {
+    loadPrivatePhoto(25, document.getElementById("birthdayPhoto"));
+  }
+});
 function getIndiaTime() {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata",
