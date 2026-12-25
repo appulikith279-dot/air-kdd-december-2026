@@ -419,7 +419,7 @@ async function loadPrivatePhoto(day, img) {
 
   img.src = data.signedUrl;
   }
-  airSupabase.auth.onAuthStateChange((event, session) => {
+  airSupabase.auth.getSession().then(({ data: { session } }) => {
   if (session) {
     loadPrivatePhoto(25, document.getElementById("birthdayPhoto"));
   }
